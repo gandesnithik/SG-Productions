@@ -7,7 +7,7 @@
 <title>SG Productions</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Manrope:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion: a premium game studio, cinematic and polished, matching the gold-and-silver SG logo
    IDEA a film studio at night: the site boots like an engine, the logo lights up, then the doors open
@@ -809,6 +809,86 @@ body::before{opacity:.55;animation:none}                       /* background lig
 .sshowall{min-height:44px;padding:0 24px;border-radius:999px;border:1px solid rgba(226,185,85,.45);background:rgba(226,185,85,.08);color:#f7dc8f;font:700 14px Manrope,sans-serif;cursor:pointer;transition:background .3s ease}
 .sshowall:hover{background:rgba(226,185,85,.18)}
 .sprod ul{min-height:0}
+
+/* ================= RICH LOOK ================= */
+:root{--rich-border:linear-gradient(155deg,rgba(247,220,143,.42),rgba(255,255,255,.05) 38%,rgba(255,255,255,.03) 62%,rgba(226,185,85,.22));--rich-surface:linear-gradient(180deg,#1a1a1e,#121215)}
+/* warm studio light and fine film grain over the whole site */
+html{background:#09090a}
+body{background:
+  radial-gradient(1200px 520px at 50% -160px,rgba(226,185,85,.10),transparent 70%),
+  radial-gradient(900px 600px at 110% 110%,rgba(226,185,85,.05),transparent 70%),
+  #09090a}
+body::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+::selection{background:rgba(226,185,85,.35);color:#fff}
+html{scrollbar-color:#6b5426 #0e0e10;scrollbar-width:thin}
+
+/* metallic page titles */
+.page h1{background:linear-gradient(180deg,#ffffff 10%,#e9e3d4 55%,#b9b2a2);-webkit-background-clip:text;background-clip:text;color:transparent}
+.page h1 .gold{-webkit-text-fill-color:transparent}
+
+/* gold-edged cards with depth */
+.card,.sprod,.post,.wpost,.obox{
+  border:1px solid transparent!important;
+  background:var(--rich-surface) padding-box,var(--rich-border) border-box!important;
+  box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 22px 50px -28px rgba(0,0,0,.95),0 2px 6px rgba(0,0,0,.35)}
+.card,.sprod,.post,.wpost{transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
+.card:hover,.sprod:hover,.post:hover,.wpost:hover{
+  box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 30px 60px -26px rgba(0,0,0,.95),0 0 0 1px rgba(226,185,85,.18),0 18px 50px -30px rgba(226,185,85,.45)}
+.card.star{background:var(--rich-surface) padding-box,linear-gradient(155deg,#f7dc8f,rgba(226,185,85,.25) 45%,#c79533) border-box!important}
+.sart{box-shadow:inset 0 0 0 1px rgba(255,255,255,.05),inset 0 -40px 60px -40px rgba(0,0,0,.6)}
+
+/* richer buttons */
+.btn.solid{background:linear-gradient(180deg,#fbe3a1 0%,#e7bd5c 45%,#b98a2c 100%);border-color:#f7dc8f;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 0 rgba(120,80,20,.35),0 10px 26px -12px rgba(226,185,85,.65)}
+.btn.solid:hover{background:linear-gradient(180deg,#fff0c4 0%,#f0ca6c 45%,#c79533 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -2px 0 rgba(120,80,20,.35),0 14px 32px -12px rgba(226,185,85,.8)}
+.btn:not(.solid){border-color:rgba(226,185,85,.45);background:rgba(226,185,85,.04)}
+.btn:not(.solid):hover{border-color:#f7dc8f;background:rgba(226,185,85,.12)}
+
+/* top bar and footer framed with gold hairlines */
+nav{border-bottom:0}
+nav::before{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(226,185,85,.45) 25%,rgba(247,220,143,.7) 50%,rgba(226,185,85,.45) 75%,transparent)}
+footer{border-top:0;position:relative;background:linear-gradient(180deg,rgba(226,185,85,.05),transparent 70%)}
+footer::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(226,185,85,.45) 25%,rgba(247,220,143,.7) 50%,rgba(226,185,85,.45) 75%,transparent)}
+
+/* section headings get a small gold rule */
+.sghead{border-bottom:0;position:relative}
+.sghead::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,rgba(247,220,143,.7),rgba(226,185,85,.25) 40%,transparent)}
+.lead{color:#c9c5bb}
+
+/* pills and filters */
+.sfilter button{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015))}
+.sfilter button.on{box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 8px 22px -12px rgba(226,185,85,.7)}
+.dtable tr:nth-child(odd) td,.dtable tr:nth-child(odd) th{background:rgba(226,185,85,.035)}
+
+/* ================= TYPOGRAPHY: dominant headings, finer text ================= */
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+body{font-size:16.5px;line-height:1.7;letter-spacing:.003em;font-feature-settings:"kern","liga","calt"}
+h1,h2,h3{font-kerning:normal;font-feature-settings:"kern","liga"}
+h1{font-size:clamp(42px,6vw,84px);font-weight:800;letter-spacing:-.03em;line-height:1}
+.intro2 h1{font-size:clamp(40px,5.2vw,76px);letter-spacing:-.032em}
+h2{font-size:clamp(32px,4.6vw,58px);font-weight:800;letter-spacing:-.032em;line-height:1.02}
+h3{font-size:clamp(20px,1.7vw,24px);font-weight:700;letter-spacing:-.018em;line-height:1.2}
+.lead{font-size:clamp(17px,1.35vw,19.5px);font-weight:400;line-height:1.7;color:#cdc8bd;letter-spacing:.002em}
+p,li{font-weight:400}
+.card p,.course p,.course ul,.post p,.wpost p,.sprod li,.dtext{color:#b4afa4;font-weight:400}
+strong,b{font-weight:700}
+/* small labels: fine, spaced capitals */
+.card .tag,.course .lvl,.otag,.sbadge,.gk,.post .when,.wpost .src{font-size:11.5px!important;font-weight:700!important;letter-spacing:.16em!important;text-transform:uppercase}
+.course .meta{font-size:13px;letter-spacing:.04em;font-weight:600}
+/* navigation and buttons */
+nav .links a{font-weight:600;letter-spacing:.01em}
+.btn{font-weight:700;letter-spacing:.015em}
+.sprice{letter-spacing:.02em}
+/* store and section headings */
+.sghead h2{font-size:clamp(26px,2.8vw,36px);font-weight:800;letter-spacing:-.025em}
+.sghead p{font-size:15px;letter-spacing:.01em}
+.sprod h3{font-size:19px;letter-spacing:-.015em}
+footer{font-size:13.5px;letter-spacing:.01em}
+@media(max-width:600px){h1{letter-spacing:-.028em}body{font-size:16px}}
 </style>
 </head>
 <body class="pre">
